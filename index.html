@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16303f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Importations Chine</title>
+<style>
+:root{--bg:#edf1f0;--card:#fff;--ink:#13232c;--mute:#5b6c74;--line:#d5dedc;--steel:#16303f;--acc:#d9480f;--ok:#1b8a5a;--bad:#c92a2a;--soft:#e3ebea;--c2:#2b6f8f;--c3:#7a8f98;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e181e;--card:#162229;--ink:#e6eeed;--mute:#93a5ab;--line:#2a3b44;--steel:#0a1217;--acc:#ff8a3d;--ok:#4cd39b;--bad:#ff8a80;--soft:#1f2f38;--c2:#5aa9cc;--c3:#8aa0a8;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{background:var(--steel);background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.05) 9px 18px);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px}
+header h1{margin:0;font-size:1.3rem;max-width:900px;margin:0 auto}
+header p{margin:2px auto 0;max-width:900px;font-size:.8rem;opacity:.75}
+.route{display:flex;max-width:900px;margin:14px auto 0;position:relative}
+.route:before{content:"";position:absolute;left:10%;right:10%;top:17px;height:2px;background:rgba(255,255,255,.3)}
+.nd{flex:1;background:none;border:0;color:#fff;padding:0;cursor:pointer;position:relative;font-size:.7rem;min-height:58px}
+.nd i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--steel);border:2px solid rgba(255,255,255,.5);font:700 .95rem system-ui;font-style:normal}
+.nd.on i{background:var(--acc);border-color:var(--acc);color:#fff}.nd.on{font-weight:700}
+main{max-width:900px;margin:0 auto;padding:14px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.pri,.nd.on i{color:#0e181e}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.nm{font-weight:700;font-size:1.05rem}
+.pl{font:600 .78rem ui-monospace,Menlo,Consolas,monospace;background:var(--steel);color:#fff;padding:3px 8px;border-radius:4px;letter-spacing:.04em;display:inline-block;margin-top:4px;word-break:break-all}
+.pl.no{background:none;color:var(--mute);border:1px dashed var(--line);font-family:inherit;letter-spacing:0;font-weight:400}
+.stl{font-size:.82rem;font-weight:700;color:var(--acc);text-align:right;max-width:45%}.stl.ok{color:var(--ok)}.stl.bad{color:var(--bad)}
+.bar{display:flex;gap:3px;margin:12px 0 4px}.bar b{flex:1;height:6px;border-radius:3px;background:var(--soft)}.bar b.f{background:var(--acc)}.bar b.f.ok{background:var(--ok)}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;margin:10px 0}
+.g small,.mute{color:var(--mute);font-size:.8rem}.g small{display:block}
+.g span,.tt b,.kv b{font-variant-numeric:tabular-nums}
+.tt{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}.tt b{font-size:1.25rem}
+.ac{display:flex;gap:8px;margin-top:10px}.ac select{flex:1;min-width:0}
+.sm{width:100%;margin-bottom:10px}
+label{display:block;font-size:.8rem;color:var(--mute);margin-bottom:2px}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.3);border-radius:99px;padding:0 20px;min-height:50px;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;border:0;border-radius:0;background:none;min-height:58px;color:var(--mute);font-size:.82rem}
+nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 3px var(--acc)}
+.big{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k2 .card{margin:0}.k2 b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.sb{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft);margin:12px 0}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sq{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.cd{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:right;font-size:1.7rem;font-variant-numeric:tabular-nums;min-height:62px;overflow-x:auto;margin:10px 0;word-break:break-all}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cg button{min-height:56px;font-size:1.2rem;padding:0}
+.cg .op{background:var(--soft);color:var(--acc);font-weight:700}.cg .eq{background:var(--acc);color:#fff;grid-column:span 2;font-weight:700}
+@media (prefers-color-scheme:dark){.cg .eq{color:#0e181e}}
+.empty{text-align:center;color:var(--mute);padding:34px 10px}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+#sh[hidden]{display:none}
+#sh .pn{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#sh .pn{animation:none}}
+.acts{display:flex;gap:8px;margin-top:14px}.acts button{flex:1}
+</style>
+</head>
+<body>
+<header><h1>Importations Chine</h1><p>Suivi des colis, des frais et des résultats</p><div class="route" id="route"></div></header>
+<main>
+<section id="v1"><div id="list"></div></section>
+<section id="v2" hidden></section>
+<section id="v3" hidden>
+<div class="card"><div class="nm">Convertisseur yuan ⇄ ariary</div>
+<div class="f" style="margin-top:10px"><div><label for="c_rate">Taux : 1 ¥ = … Ar</label><input id="c_rate" type="number" inputmode="decimal" step="any" min="0"></div>
+<div><label for="c_cny">Yuan (¥)</label><input id="c_cny" type="number" inputmode="decimal" step="any" min="0"></div>
+<div><label for="c_mga">Ariary (Ar)</label><input id="c_mga" type="number" inputmode="decimal" step="any" min="0"></div></div>
+<p class="mute">Entrez le taux du jour (par exemple celui de votre transitaire). Il est enregistré sur cet appareil et sert aussi à convertir le prix en yuan d’un article.</p></div>
+<div class="card"><div class="nm">Calculatrice</div><div class="cd" id="cd" aria-live="polite">0</div><div class="cg" id="cg"></div></div>
+</section>
+<section id="v4" hidden>
+<div class="card"><div class="nm">Mode hors ligne</div><p id="off" class="mute">Préparation du mode hors ligne… ouvrez l’application une fois avec internet.</p></div>
+<div class="card"><div class="nm">Sauvegarde des données</div><p class="mute" id="bk"></p>
+<div class="acts"><button class="pri" id="exp">Sauvegarder</button><button id="imp">Restaurer</button></div><input type="file" id="file" accept=".json" hidden>
+<p class="mute">La sauvegarde crée un fichier sur votre appareil. Gardez-en une copie (WhatsApp, e-mail) pour ne rien perdre si vous changez de téléphone.</p></div>
+</section>
+</main>
+<button class="pri fab" id="new">+ Article</button>
+<nav><button data-v="1" class="on">Articles</button><button data-v="2">Rapport</button><button data-v="3">Outils</button><button data-v="4">Données</button></nav>
+<div id="sh" hidden><div class="pn" id="shb"></div></div>
+<script>
+var KEY='entana-chine-v2',RK='importations-chine-taux',BK='importations-chine-sauvegarde',ST=['Commandé','Expédié','En route','Arrivé au transitaire','Arrivé à Madagascar'],SH=['Commandé','Expédié','En route','Transitaire','Madagascar'],items=[],filt=-1,draft=null;
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]');if(!localStorage.getItem('importations-chine-st5')){var mp=localStorage.getItem('importations-chine-pdd')?[0,0,0,1,4,0]:[0,0,1,2,4];items.forEach(function(i){i.st=mp[i.st]||0});localStorage.setItem('importations-chine-st5','1');localStorage.setItem(KEY,JSON.stringify(items))}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){var v=Math.round(n||0);return (v<0?'-':'')+Math.abs(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ar'}
+function base(i){return (+i.price||0)*(+i.qty||0)}
+function cost(i){return base(i)+(+i.comm||0)+(+i.fwd||0)}
+function rev(i){return (+i.sold||0)*(+i.sale||0)}
+function sum(f){return items.reduce(function(a,i){return a+f(i)},0)}
+function opts(st){return ST.map(function(s,k){return '<option value="'+k+'"'+(k==st?' selected':'')+'>'+s+'</option>'}).join('')}
+function render(){
+ var c=[0,0,0,0,0],h='';items.forEach(function(i){c[i.st]++});
+ $('route').innerHTML=ST.map(function(s,k){return '<button class="nd'+(filt==k?' on':'')+'" data-f="'+k+'" aria-pressed="'+(filt==k)+'"><i>'+c[k]+'</i>'+SH[k]+'</button>'}).join('');
+ var l=items.filter(function(i){return filt<0||i.st==filt});
+ if(filt>=0)h+='<button class="sm" data-f="'+filt+'">Afficher tous les articles ('+items.length+')</button>';
+ if(!l.length)h+='<div class="empty"><b>'+(items.length?'Aucun article dans ce statut':'Aucun article')+'</b><br>'+(items.length?'':'Appuyez sur « + Article » pour ajouter votre première commande.')+'</div>';
+ l.slice().reverse().forEach(function(i){
+  h+='<div class="card"><div class="top"><div><div class="nm">'+esc(i.name)+'</div>'+(i.track?'<span class="pl">'+esc(i.track)+'</span>':'<span class="pl no">Pas de numéro de suivi</span>')+'</div><div class="stl'+(i.st==4?' ok':'')+'">'+ST[i.st]+'</div></div>'
+  +'<div class="bar">'+[0,1,2,3,4].map(function(k){return '<b class="'+(i.st<5&&k<=i.st?'f'+(i.st==4?' ok':''):'')+'"></b>'}).join('')+'</div>'
+  +'<div class="g"><div><small>Prix × qté</small><span>'+fmt(+i.price)+' × '+esc(i.qty)+'</span></div><div><small>Commission vendeur</small><span>'+fmt(i.comm)+'</span></div><div><small>Transitaire</small><span>'+fmt(i.fwd)+'</span></div><div><small>Coût par pièce</small><span>'+fmt(+i.qty?cost(i)/i.qty:0)+'</span></div></div>'
+  +'<div class="tt"><span class="mute">Total avec frais</span><b>'+fmt(cost(i))+'</b></div>'
+  +'<div class="ac"><select data-st="'+i.id+'" aria-label="Statut">'+opts(i.st)+'</select><button data-ed="'+i.id+'">Modifier</button><button data-del="'+i.id+'">Supprimer</button></div></div>'});
+ $('list').innerHTML=h;
+ var b=sum(base),cm=sum(function(i){return +i.comm||0}),fw=sum(function(i){return +i.fwd||0}),ex=b+cm+fw,rv=sum(rev),net=rv-ex,p=function(v){return ex?v/ex*100:0};
+ $('v2').innerHTML='<div class="card"><small class="mute">Résultat (revenus − dépenses)</small><div class="big '+(net<0?'neg':'pos')+'">'+fmt(net)+'</div></div>'
+ +'<div class="k2"><div class="card"><small class="mute">Dépenses</small><b>'+fmt(ex)+'</b></div><div class="card"><small class="mute">Revenus (ventes)</small><b>'+fmt(rv)+'</b></div></div>'
+ +'<div class="card" style="margin-top:10px"><div class="nm">Répartition des dépenses</div><div class="sb"><span style="width:'+p(b)+'%;background:var(--acc)"></span><span style="width:'+p(cm)+'%;background:var(--c2)"></span><span style="width:'+p(fw)+'%;background:var(--c3)"></span></div>'
+ +'<div class="kv"><span><i class="sq" style="background:var(--acc)"></i>Prix des articles</span><b>'+fmt(b)+'</b></div><div class="kv"><span><i class="sq" style="background:var(--c2)"></i>Commission vendeur</span><b>'+fmt(cm)+'</b></div><div class="kv"><span><i class="sq" style="background:var(--c3)"></i>Frais transitaire</span><b>'+fmt(fw)+'</b></div><div class="kv"><b>Total des dépenses</b><b>'+fmt(ex)+'</b></div></div>'
+ +'<p class="mute">Les revenus = quantité vendue × prix de vente saisis pour chaque article.</p>';
+ try{var d=localStorage.getItem(BK);$('bk').textContent=d?'Dernière sauvegarde : '+new Date(d).toLocaleDateString('fr-FR'):'Aucune sauvegarde pour le moment.'}catch(e){}
+}
+function field(id,lb,v,t){return '<div><label for="'+id+'">'+lb+'</label><input id="'+id+'" type="'+(t||'text')+'"'+(t=='number'?' inputmode="numeric" min="0"':'')+' value="'+esc(v)+'"></div>'}
+function openEd(i){
+ draft=i;
+ $('shb').innerHTML='<div class="nm" style="margin-bottom:10px">'+(i.name?'Modifier l’article':'Nouvel article')+'</div><div class="f">'+field('e_name','Nom de l’article',i.name)+field('e_track','Numéro de suivi',i.track)
+ +'<div><label for="e_st">Statut</label><select id="e_st">'+opts(i.st)+'</select></div>'
+ +'<div><label for="e_cny">Prix en yuan (¥), facultatif</label><input id="e_cny" type="number" inputmode="decimal" step="any" min="0" placeholder="Utilise le taux de l’onglet Outils"></div>'
+ +field('e_price','Prix unitaire (Ar)',i.price,'number')+field('e_qty','Quantité',i.qty,'number')+field('e_comm','Commission vendeur (Ar)',i.comm,'number')+field('e_fwd','Frais transitaire (Ar)',i.fwd,'number')
+ +field('e_sold','Quantité vendue',i.sold,'number')+field('e_sale','Prix de vente unitaire (Ar)',i.sale,'number')+'</div>'
+ +'<div class="tt" style="margin-top:12px"><span class="mute">Total avec frais</span><b id="e_tot"></b></div><div class="acts"><button class="pri" id="sv">Enregistrer</button><button id="cx">Annuler</button></div>';
+ $('sh').hidden=false;upd();
+}
+function closeEd(){draft=null;$('sh').hidden=true}
+function read(){var o=draft;['name','track','price','qty','comm','fwd','sold','sale'].forEach(function(k){o[k]=$('e_'+k).value});o.st=+$('e_st').value;return o}
+function upd(){$('e_tot').textContent=fmt(cost(read()))}
+function rate(){return parseFloat($('c_rate').value)||0}
+function view(n){['1','2','3','4'].forEach(function(k){$('v'+k).hidden=k!=n;document.querySelector('nav [data-v="'+k+'"]').className=k==n?'on':''});$('new').hidden=n!='1';window.scrollTo(0,0)}
+document.addEventListener('input',function(e){var t=e.target;if(draft&&t.id&&t.id.indexOf('e_')==0){if(t.id=='e_cny'){var r=rate(),y=parseFloat(t.value);if(r&&!isNaN(y))$('e_price').value=Math.round(y*r)}upd()}});
+document.addEventListener('change',function(e){var d=e.target.dataset;if(d.st){items.forEach(function(i){if(i.id==d.st)i.st=+e.target.value});save();render()}});
+document.addEventListener('click',function(e){
+ var t=e.target,d=t.closest('[data-f]')?t.closest('[data-f]').dataset:t.dataset;
+ if(d.f!==undefined&&t.closest('[data-f]')){var k=+d.f;filt=filt==k?-1:k;render()}
+ else if(d.v){view(d.v)}
+ else if(d.ed){openEd(JSON.parse(JSON.stringify(items.filter(function(x){return x.id==d.ed})[0])))}
+ else if(d.del){if(d.sure){items=items.filter(function(x){return x.id!=d.del});save();render()}else{t.dataset.sure=1;t.textContent='Confirmer ?'}}
+ else if(t.id=='new'){openEd({id:Date.now(),name:'',track:'',st:0,price:'',qty:1,comm:0,fwd:0,sold:0,sale:''})}
+ else if(t.id=='sh'||t.id=='cx'){closeEd()}
+ else if(t.id=='sv'){var i=read();if(!i.name.trim()){$('e_name').focus();return}
+  ['price','qty','comm','fwd','sold','sale'].forEach(function(k){i[k]=+i[k]||0});
+  var f=false;items=items.map(function(x){if(x.id==i.id){f=true;return i}return x});if(!f)items.push(i);
+  closeEd();save();render()}
+ else if(t.id=='exp'){var b=new Blob([JSON.stringify(items)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='importations-chine-sauvegarde.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);try{localStorage.setItem(BK,new Date().toISOString())}catch(x){}render()}
+ else if(t.id=='imp'){$('file').click()}
+});
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result);if(Array.isArray(a)&&confirm('Remplacer les données actuelles ?')){items=a;save();render()}}catch(e){alert('Fichier invalide.')}};r.readAsText(f)};
+try{$('c_rate').value=localStorage.getItem(RK)||''}catch(e){}
+function cv(from){var r=rate();if(!r)return;if(from=='cny'){var y=parseFloat($('c_cny').value);$('c_mga').value=isNaN(y)?'':Math.round(y*r)}else{var a=parseFloat($('c_mga').value);$('c_cny').value=isNaN(a)?'':Math.round(a/r*100)/100}}
+$('c_rate').oninput=function(){try{localStorage.setItem(RK,this.value)}catch(e){}cv('cny')};
+$('c_cny').oninput=function(){cv('cny')};$('c_mga').oninput=function(){cv('mga')};
+var ex='',KS=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','='],OPS={'÷':'/','×':'*','−':'-','+':'+'};
+$('cg').innerHTML=KS.map(function(k){var c=k=='='?'eq':(OPS[k]||k=='C'||k=='⌫'||k=='%')?'op':'';return '<button class="'+c+'" data-k="'+k+'" aria-label="'+k+'">'+k+'</button>'}).join('');
+function show(){$('cd').textContent=ex?ex.replace(/\d+/g,function(n){return n.replace(/\B(?=(\d{3})+(?!\d))/g,' ')}).replace(/\//g,'÷').replace(/\*/g,'×').replace(/-/g,'−'):'0'}
+$('cg').onclick=function(e){var k=e.target.dataset.k;if(!k)return;var last=ex.slice(-1);
+ if(k=='C')ex='';else if(k=='⌫')ex=ex.slice(0,-1);
+ else if(k=='='){var q=ex.replace(/%/g,'/100');if(!q||!/^[0-9+\-*\/.()]+$/.test(q))return;try{var r=Function('"use strict";return('+q+')')();if(!isFinite(r)){ex='';$('cd').textContent='Erreur';return}ex=String(parseFloat(r.toFixed(6)))}catch(x){ex='';$('cd').textContent='Erreur';return}}
+ else if(OPS[k]){var o=OPS[k];if(!ex&&o!='-')return;if(/[+\-*\/]/.test(last))ex=ex.slice(0,-1);ex+=o}
+ else if(k=='%'){if(/\d/.test(last))ex+='%'}
+ else ex+=k;
+ show()};
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist()}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0){navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.ready.then(function(){$('off').textContent='Prêt : l’application fonctionne 100 % hors ligne.'})}
+else{$('off').textContent='Cette copie fonctionne sans internet (ouverte depuis le fichier).'}
+render();
+</script>
+</body>
+</html>

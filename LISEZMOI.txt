@@ -1,0 +1,10 @@
+IMPORTATIONS CHINE - publication avec GitHub Pages
+
+1. Décompressez ce zip sur votre téléphone ou ordinateur.
+2. Sur github.com : New repository > nom "importations-chine" > Public > Create.
+3. Add file > Upload files : envoyez TOUS les fichiers décompressés (index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png), pas le zip lui-même. Commit changes.
+4. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+5. Ouvrez le lien https://VOTRE-NOM.github.io/importations-chine/ une première fois avec internet.
+6. Menu du navigateur > "Ajouter à l'écran d'accueil". Ensuite l'application marche sans internet.
+
+Gardez toujours le même lien : les données sont liées à cette adresse. Faites des sauvegardes avec le bouton "Sauvegarder (exporter)".
